@@ -1,358 +1,289 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-lang="th">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Next Space — Enterprise Software & Digital Solutions</title>
-  <meta name="description" content="Next Space รับพัฒนาซอฟต์แวร์ตามความต้องการลูกค้า ระบบ Network และระบบองค์กรครบวงจร" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./styles.css" />
+  <title>Next Space Innovation — Software, Web &amp; Mobile Application Development</title>
+  <meta name="description" content="Next Space Innovation รับออกแบบและพัฒนา Mobile Application, Web Application และระบบบริหารธุรกิจครบวงจร ตามความต้องการขององค์กร — Custom software, ERP, POS, HRM and more." />
+  <meta name="theme-color" content="#05060d" />
+  <meta property="og:title" content="Next Space Innovation — Software that moves your business forward" />
+  <meta property="og:description" content="Mobile App · Web App · Business Systems · Network · Support" />
+  <meta property="og:image" content="assets/work/hrm.jpg" />
+  <link rel="icon" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <!-- NAV -->
-  <header class="nav" id="top">
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-core">
+      <img src="assets/logo-mark.png" alt="" />
+      <span class="loader-ring"></span>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="Next Space">
-        <img src="./assets/Nextpace logo.png" alt="Next Space Innovation logo" class="brand-logo" />
+      <a href="#top" class="brand" aria-label="Next Space Innovation">
+        <img src="assets/logo-mark.png" alt="" class="brand-mark" />
+        <span class="brand-text"><b>NextSpace</b><small>Innovation</small></span>
       </a>
-
-      <button class="nav-toggle" id="navToggle" aria-label="เปิด/ปิดเมนู">
-        <span></span><span></span><span></span>
-      </button>
-
       <nav class="nav-links" id="navLinks">
-        <a href="#services">บริการ</a>
-        <a href="#products">ตัวอย่างระบบ</a>
-        <a href="#process">ขั้นตอนทำงาน</a>
-        <a href="#contact" class="btn btn-small">ติดต่อ</a>
+        <a href="#services"><span class="th">บริการ</span><span class="en">Services</span></a>
+        <a href="#work"><span class="th">ผลงาน</span><span class="en">Work</span></a>
+        <a href="#why"><span class="th">ทำไมต้องเรา</span><span class="en">Why us</span></a>
+        <a href="#process"><span class="th">ขั้นตอน</span><span class="en">Process</span></a>
+        <a href="#contact"><span class="th">ติดต่อ</span><span class="en">Contact</span></a>
       </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span data-l="th">TH</span><span data-l="en">EN</span><i></i>
+        </button>
+        <a href="#contact" class="btn btn-sm btn-glow magnetic"><span class="th">ปรึกษาฟรี</span><span class="en">Free consult</span></a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
-  <!-- ✅ HERO VISUAL -->
-  <section class="hero-visual" aria-label="Next Space Visual">
-    <div class="hero-visual-inner">
-      <img src="./assets/bg.png" alt="Next Space Background" class="hero-bg-img" />
-      <img
-        src="./assets/Nextpace logo.png"
-        alt="Next Space Innovation"
-        class="hero-center-logo"
-      />
-    </div>
-  </section>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+      <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+      <div class="grid-floor" aria-hidden="true"></div>
 
-  <!-- HERO -->
-  <section class="hero" aria-label="Hero">
-    <div class="container hero-content reveal">
-      <div class="hero-kicker">
-        <span class="pill">Enterprise-ready</span>
-        <span class="pill pill--soft">Secure</span>
-        <span class="pill pill--soft">Scalable</span>
-      </div>
-
-      <h1>Enterprise Software &amp; Digital Solutions</h1>
-      <p class="hero-sub">
-        Next Space ให้บริการพัฒนาซอฟต์แวร์ตามความต้องการลูกค้า ระบบ Network และระบบองค์กร
-        ตั้งแต่วิเคราะห์ ออกแบบ พัฒนา ทดสอบ ไปจนถึงดูแลหลังส่งมอบ
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn" href="#contact">นัดพรีเซนต์ / ขอเดโม</a>
-        <a class="btn btn-ghost" href="#services">ดูบริการ</a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">50+</div>
-          <div class="stat-label">ส่งมอบผลงานแล้ว</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">Enterprise</div>
-          <div class="stat-label">รองรับการใช้งานจริง</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">Support</div>
-          <div class="stat-label">ดูแลต่อเนื่อง</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2>บริการของเรา</h2>
-        <p class="lead">
-          พัฒนาระบบที่ “ตรงโจทย์งานจริง” พร้อมความเสถียร ความปลอดภัย และการดูแลหลังส่งมอบ
-        </p>
-      </div>
-
-      <div class="grid-4">
-        <article class="card reveal">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="pill reveal"><span class="dot"></span>
+            <span class="th">พร้อมรับโปรเจกต์ใหม่ · Demo ภายใน 3 วัน</span>
+            <span class="en">Taking new projects · Demo in 3 days</span>
           </div>
-          <h3>Custom Software Development</h3>
-          <p>ออกแบบและพัฒนาซอฟต์แวร์ตามความต้องการ เช่น ระบบเอกสาร, Dashboard, Workflow, Web App / API</p>
-          <ul class="bullets">
-            <li>วิเคราะห์ Requirement + UX</li>
-            <li>พัฒนา Web / API / Admin</li>
-            <li>ทดสอบ + ส่งมอบพร้อมคู่มือ</li>
-          </ul>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-3 0a3 3 0 106 0 3 3 0 10-6 0M12 3v6M12 15v6M3 12h6M15 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Network &amp; Infrastructure</h3>
-          <p>วางระบบ Network องค์กร ตั้งค่าอุปกรณ์ ดูแลความปลอดภัย และเพิ่มประสิทธิภาพการเชื่อมต่อ</p>
-          <ul class="bullets">
-            <li>ออกแบบโครงข่าย / VLAN / Firewall</li>
-            <li>ติดตั้งและปรับแต่งอุปกรณ์</li>
-            <li>Monitoring + Troubleshooting</li>
-          </ul>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V3h8v18M14 21V8h4v13M8 6h2M8 9h2M8 12h2M8 15h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Enterprise Solutions</h3>
-          <p>ระบบองค์กร เช่น ERP/Stock/HR/Cost Control/Document รวมถึงเชื่อมต่อข้อมูลและกระบวนการทำงาน</p>
-          <ul class="bullets">
-            <li>ออกแบบสิทธิ์ผู้ใช้ (Role/Permission)</li>
-            <li>เชื่อมระบบเดิม/นำเข้าข้อมูล</li>
-            <li>รายงาน/Export/Automation</li>
-          </ul>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 110-20 10 10 0 010 20zm0-6a4 4 0 100-8 4 4 0 000 8zM4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M19.1 4.9l-4.2 4.2M9.1 14.9l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Maintenance &amp; Support</h3>
-          <p>ดูแลหลังส่งมอบ แก้ปัญหา ปรับปรุงต่อเนื่อง พร้อมแผนบำรุงรักษาระบบและสำรองข้อมูล</p>
-          <ul class="bullets">
-            <li>Support ตาม SLA</li>
-            <li>อัปเดตความปลอดภัย</li>
-            <li>สำรอง/กู้คืน/Monitoring</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRODUCTS -->
-  <section class="section section-alt" id="products">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2>ตัวอย่าง Product / Solution</h2>
-        <p class="lead">ตัวอย่างแนวทางระบบที่พัฒนาได้ตามธุรกิจของคุณ (ปรับให้ตรง Requirement จริง)</p>
-      </div>
-
-      <div class="stack">
-        <figure class="showcase reveal">
-          <img src="./assets/CCW.jpg" alt="Construction Cost Control System" />
-          <figcaption>
-            <h3>Construction Cost Control System</h3>
-            <p>ควบคุมค่าใช้จ่ายโครงการ จ้างช่วง เอกสาร และงบประมาณแบบเป็นระบบ พร้อมรายงานสรุป</p>
-          </figcaption>
-        </figure>
-
-        <figure class="showcase reveal">
-          <img src="./assets/HRW.jpg" alt="HR System" />
-          <figcaption>
-            <h3>HR System</h3>
-            <p>ระบบบริหารบุคคล ครอบคลุมข้อมูลพนักงาน สิทธิ์การลา Payroll และรายงานวิเคราะห์</p>
-          </figcaption>
-        </figure>
-
-        <figure class="showcase reveal">
-          <img src="./assets/PMW.jpg" alt="Production Manage System" />
-          <figcaption>
-            <h3>Production Manage System</h3>
-            <p>วางแผนและควบคุมการผลิต ติดตามสถานะงาน วัตถุดิบ และสต็อก (รองรับแนวคิด FIFO)</p>
-          </figcaption>
-        </figure>
-
-        <figure class="showcase reveal">
-          <img src="./assets/WSW.jpg" alt="Warehouse Management System" />
-          <figcaption>
-            <h3>Warehouse Management System</h3>
-            <p>บริหารคลังสินค้าและงานขาย ครบวงจร ตั้งแต่รับเข้า-เบิกออก-นับสต็อก ไปจนถึงเอกสารซื้อขาย</p>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section" id="process">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2>ขั้นตอนการทำงาน</h2>
-        <p class="lead">ทำงานเป็นระบบ ชัดเจน ตรวจสอบได้ เพื่อให้คุณมั่นใจตั้งแต่เริ่มจนจบงาน</p>
-      </div>
-
-      <div class="timeline">
-        <div class="step reveal">
-          <div class="step-no">1</div>
-          <div class="step-body">
-            <h3>สอบถามและเก็บ Requirement</h3>
-            <p>คุยโจทย์ธุรกิจ ปัญหาที่เจอ เป้าหมาย และขอบเขตงาน เพื่อให้ตรงความต้องการจริง</p>
-          </div>
-        </div>
-
-        <div class="step reveal">
-          <div class="step-no">2</div>
-          <div class="step-body">
-            <h3>วิเคราะห์และเสนอแนวทาง</h3>
-            <p>สรุป Flow งาน โครงสร้างระบบ ระดับความเร่งด่วน และแผนการพัฒนา (Roadmap)</p>
-          </div>
-        </div>
-
-        <div class="step reveal">
-          <div class="step-no">3</div>
-          <div class="step-body">
-            <h3>ออกแบบ UX/UI + สถาปัตยกรรม</h3>
-            <p>ออกแบบหน้าจอ/ประสบการณ์ผู้ใช้ พร้อมออกแบบฐานข้อมูล สิทธิ์ และแนวทางความปลอดภัย</p>
-          </div>
-        </div>
-
-        <div class="step reveal">
-          <div class="step-no">4</div>
-          <div class="step-body">
-            <h3>พัฒนาและสาธิตเป็นระยะ</h3>
-            <p>พัฒนาแบบเป็นเฟส มีเดโมให้ตรวจรับ ลดความเสี่ยง และปรับให้เข้ากับหน้างาน</p>
-          </div>
-        </div>
-
-        <div class="step reveal">
-          <div class="step-no">5</div>
-          <div class="step-body">
-            <h3>ทดสอบและเตรียมใช้งานจริง</h3>
-            <p>ทดสอบการทำงาน ความถูกต้องของข้อมูล ประสิทธิภาพ พร้อมเอกสารและคู่มือใช้งาน</p>
-          </div>
-        </div>
-
-        <div class="step reveal">
-          <div class="step-no">6</div>
-          <div class="step-body">
-            <h3>ส่งมอบ + ดูแลหลังใช้งาน</h3>
-            <p>Deploy/ติดตั้งจริง อบรมทีมงาน และ Support ปรับปรุงต่อเนื่องตามการใช้งาน</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section section-alt" id="contact">
-    <div class="container">
-      <div class="contact-wrap">
-        <div class="contact-left reveal">
-          <h2>ช่องทางติดต่อ</h2>
-          <p class="lead">
-            ติดต่อเพื่อพรีเซนต์ / ขอเดโม / ขอทดสอบการใช้งาน แจ้งความต้องการคร่าวๆ แล้วเราจะติดต่อกลับ
+          <h1 class="hero-title reveal">
+            <span class="th">สร้างซอฟต์แวร์<br />ที่พาธุรกิจ<span class="nowrap">ไป<span class="grad">ข้างหน้า</span></span></span>
+            <span class="en">Software that moves<br />your business <span class="grad">forward</span></span>
+          </h1>
+          <p class="hero-sub reveal">
+            <span class="th">รับออกแบบและพัฒนา</span><span class="en">We design &amp; build</span>
+            <span class="typer" id="typer" aria-live="polite">Mobile Application</span><span class="caret"></span><br />
+            <span class="th">ตามความต้องการของธุรกิจคุณทุกรูปแบบ ตั้งแต่เก็บ Requirement ไปจนถึงดูแลหลังใช้งานจริง</span>
+            <span class="en">tailored to how your business really works — from requirements to long-term support.</span>
           </p>
-
-          <div class="contact-cards">
-            <div class="mini-card">
-              <div class="mini-ic">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9V21a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h4.1a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L9 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div>
-                <div class="mini-title">โทร</div>
-                <div class="muted">065-649-4563</div>
-              </div>
-            </div>
-
-            <div class="mini-card">
-              <div class="mini-ic">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <div>
-                <div class="mini-title">E-mail</div>
-                <div class="muted">nextspace.company01@gmail.com</div>
-              </div>
-            </div>
-
-            <div class="mini-card">
-              <div class="mini-ic">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-4.4 7-11a7 7 0 10-14 0c0 6.6 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <div>
-                <div class="mini-title">ที่อยู่</div>
-                <div class="muted">170 ตำบล แคราย อำเภอกระทุ่มแบน สมุทรสาคร 74110</div>
-              </div>
-            </div>
-
-            <div class="mini-card">
-              <div class="mini-ic">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.5-4.5 6-7 9-7s6.5 2.5 9 7c-2.5 4.5-6 7-9 7s-6.5-2.5-9-7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <div>
-                <div class="mini-title">Line ID</div>
-                <div class="muted">@nextspace</div>
-              </div>
-            </div>
-          </div>
-
-          
-
-          <!-- Map + ปุ่มเปิดลิงก์ที่ให้มา -->
-          <div class="hero-actions" style="margin-top:14px;">
-            <a class="btn btn-ghost" href="https://share.google/Gsl01RzsVoUxT7BDS" target="_blank" rel="noopener">
-              เปิด Google Map
+          <div class="hero-cta reveal">
+            <a href="#contact" class="btn btn-glow magnetic">
+              <span class="th">เริ่มโปรเจกต์กับเรา</span><span class="en">Start a project</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
+            <a href="#work" class="btn btn-ghost magnetic"><span class="th">ดูผลงาน</span><span class="en">See our work</span></a>
           </div>
-
-          <div class="map reveal" aria-label="Google Map" style="margin-top:12px;">
-            <iframe
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=170%20%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%20%E0%B9%81%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%A2%20%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%81%E0%B8%9A%E0%B8%99%20%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B8%AA%E0%B8%B2%E0%B8%84%E0%B8%A3%2074110&output=embed">
-            </iframe>
+          <div class="hero-stats reveal">
+            <div><b><span class="count" data-to="50">0</span>+</b><small><span class="th">โปรเจกต์ที่ส่งมอบ</span><span class="en">Projects delivered</span></small></div>
+            <div><b><span class="count" data-to="3">0</span><em class="th">วัน</em><em class="en">days</em></b><small><span class="th">เห็น Demo จริง</span><span class="en">To a working demo</span></small></div>
+            <div><b><span class="count" data-to="100">0</span>%</b><small><span class="th">ออกแบบเฉพาะคุณ</span><span class="en">Custom-built</span></small></div>
           </div>
         </div>
 
-        <!-- ฟอร์ม: QR -->
-        <div class="contact-qr reveal">
-          <img src="./assets/lineqr.jpg" alt="LINE QR" class="qr-img" />
-          <p class="qr-text">สแกนเพื่อสอบถามข้อมูลเกี่ยวกับการพัฒนาระบบองค์กรของคุณ</p>
+        <div class="hero-visual reveal" id="heroVisual">
+          <div class="orbit o1"><i></i></div>
+          <div class="orbit o2"><i></i></div>
+          <div class="device tilt">
+            <div class="device-bar"><i></i><i></i><i></i><span>app.nextspace.company</span></div>
+            <img src="assets/work/hrm.jpg" alt="HRM dashboard" />
+            <div class="scanline"></div>
+          </div>
+          <div class="chip c1"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><div><b>+12.5%</b><small><span class="th">ประสิทธิภาพ</span><span class="en">Efficiency</span></small></div></div>
+          <div class="chip c2"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg><div><b>iOS · Android</b><small>Mobile ready</small></div></div>
+          <div class="chip c3"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Secure</b><small>Role-based access</small></div></div>
         </div>
+      </div>
+      <a href="#services" class="scroll-hint" aria-label="Scroll"><span></span></a>
+    </section>
 
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Mobile Application</span><span>Web Application</span><span>ERP</span><span>POS</span><span>HRM</span><span>Accounting</span><span>Logistics</span><span>Dashboard &amp; Report</span><span>API Integration</span><span>Cloud</span><span>Network &amp; Infrastructure</span><span>UX / UI</span>
+        <span>Mobile Application</span><span>Web Application</span><span>ERP</span><span>POS</span><span>HRM</span><span>Accounting</span><span>Logistics</span><span>Dashboard &amp; Report</span><span>API Integration</span><span>Cloud</span><span>Network &amp; Infrastructure</span><span>UX / UI</span>
       </div>
     </div>
-  </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="th">บริการของเรา</span><span class="en">What we do</span></span>
+          <h2><span class="th">ครบทุกอย่างที่ธุรกิจต้องใช้<br />ในทีมเดียว</span><span class="en">Everything your business runs on,<br />from one team</span></h2>
+        </div>
+
+        <div class="bento">
+          <article class="card spot reveal b-wide">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="15" y="8" width="7" height="13" rx="2"/><path d="M6 19h6"/></svg></div>
+            <h3>Mobile &amp; Web Application</h3>
+            <p><span class="th">พัฒนาแอปพลิเคชันทั้งบนมือถือ (iOS / Android) และเว็บ ตามความต้องการของลูกค้า ออกแบบ UX/UI ให้ใช้ง่าย เชื่อมต่อฐานข้อมูลและ API ได้</span><span class="en">Native-feeling apps for iOS, Android and the web — designed around your users, connected to your data and APIs.</span></p>
+            <ul class="tags"><li>iOS / Android</li><li>UX / UI</li><li>API</li><li><span class="th">ดูแลหลังพัฒนา</span><span class="en">Post-launch care</span></li></ul>
+          </article>
+          <article class="card spot reveal">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+            <h3><span class="th">เว็บไซต์องค์กร</span><span class="en">Corporate Websites</span></h3>
+            <p><span class="th">เว็บไซต์สำหรับบริษัท ร้านค้า สถานประกอบการ รองรับทุกหน้าจอ ระบบจัดการเนื้อหา (CMS) และ SEO</span><span class="en">Responsive sites for companies and shops, with CMS and SEO built in.</span></p>
+          </article>
+          <article class="card spot reveal">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <h3><span class="th">ระบบบริหารองค์กร</span><span class="en">Business Systems</span></h3>
+            <p><span class="th">ERP, สต็อก, HR, บัญชี, ควบคุมต้นทุน, เอกสาร — กำหนดสิทธิ์ผู้ใช้ เชื่อมระบบเดิม และออกรายงานได้</span><span class="en">ERP, stock, HR, accounting, cost control and documents — with permissions, legacy integration and reporting.</span></p>
+          </article>
+          <article class="card spot reveal">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></div>
+            <h3><span class="th">ปรับระบบการทำงาน</span><span class="en">Workflow Digitization</span></h3>
+            <p><span class="th">วิเคราะห์ปัญหาการทำงานภายในองค์กร แล้วต่อยอดเป็นระบบออนไลน์ ลดงานซ้ำซ้อน ทำงานร่วมกันได้ทุกที่</span><span class="en">We map the bottlenecks in your workflow and turn them into one online system your team can use anywhere.</span></p>
+          </article>
+          <article class="card spot reveal">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+            <h3>Network &amp; Infrastructure</h3>
+            <p><span class="th">ออกแบบเครือข่าย VLAN, Firewall, ตั้งค่าอุปกรณ์ Monitoring และแก้ไขปัญหา</span><span class="en">Network design, VLAN and firewall setup, device configuration, monitoring and troubleshooting.</span></p>
+          </article>
+          <article class="card spot reveal b-full">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M12 8v4l2 2"/></svg></div>
+            <h3>Maintenance &amp; Support</h3>
+            <p><span class="th">ดูแลระบบหลังส่งมอบภายใต้ SLA อัปเดตความปลอดภัย สำรองและกู้คืนข้อมูล พร้อมมอนิเตอร์ระบบให้ทำงานต่อเนื่อง</span><span class="en">SLA-backed support after launch: security updates, backup &amp; restore, and monitoring to keep you running.</span></p>
+            <ul class="tags"><li>SLA</li><li>Security</li><li>Backup</li><li>Monitoring</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section section-work" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="th">ตัวอย่างผลงาน</span><span class="en">Selected work</span></span>
+          <h2><span class="th">ระบบที่เราสร้าง<br />และใช้งานได้จริง</span><span class="en">Systems we built,<br />running in production</span></h2>
+          <div class="filters" id="filters">
+            <button class="active" data-f="all"><span class="th">ทั้งหมด</span><span class="en">All</span></button>
+            <button data-f="biz"><span class="th">ธุรกิจ &amp; บัญชี</span><span class="en">Business &amp; Finance</span></button>
+            <button data-f="ops"><span class="th">การผลิต &amp; โครงการ</span><span class="en">Operations</span></button>
+            <button data-f="svc"><span class="th">บริการ &amp; การจอง</span><span class="en">Service &amp; Booking</span></button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <!-- cards rendered by script.js from WORKS data -->
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="th">ทำไมต้อง Next Space</span><span class="en">Why Next Space</span></span>
+          <h2><span class="th">เร็ว ชัดเจน<br />และคุมงบได้ตั้งแต่วันแรก</span><span class="en">Fast, transparent,<br />and on budget from day one</span></h2>
+        </div>
+        <div class="why-grid">
+          <div class="why reveal"><span class="why-n">01</span><h3><span class="th">เก็บ Requirement ได้ทันที</span><span class="en">Requirements, captured on the spot</span></h3><p><span class="th">คุยครั้งเดียวก็เข้าใจสิ่งที่ลูกค้าต้องการ แปลงเป็นขอบเขตงานที่ชัดเจน</span><span class="en">One conversation is enough to turn your needs into a clear scope.</span></p></div>
+          <div class="why reveal feature"><span class="why-n">02</span><div class="big"><span class="count" data-to="3">0</span><small><span class="th">วัน</span><span class="en">days</span></small></div><h3><span class="th">เห็น Demo ทดลองใช้ได้จริง</span><span class="en">To a demo you can actually click</span></h3><p><span class="th">ลูกค้าได้ทดลองใช้งานผลงานจริงภายใน 3 วัน ก่อนตัดสินใจไปต่อ</span><span class="en">Try a working demo within 3 days before committing further.</span></p></div>
+          <div class="why reveal"><span class="why-n">03</span><h3><span class="th">ปรับแก้ได้ทันที</span><span class="en">Instant revisions</span></h3><p><span class="th">หลังทดสอบ หากไม่ตรงความต้องการเดิม เราปรับแก้ให้ทันที</span><span class="en">If testing shows it isn't right, we adjust it right away.</span></p></div>
+          <div class="why reveal"><span class="why-n">04</span><h3><span class="th">ค่าใช้จ่ายไม่บานปลาย</span><span class="en">No runaway costs</span></h3><p><span class="th">ราคาชัดเจน ไม่มีค่าใช้จ่ายแอบแฝงระหว่างทาง</span><span class="en">Clear pricing with no hidden extras along the way.</span></p></div>
+          <div class="why reveal"><span class="why-n">05</span><h3><span class="th">คำนวณค่าใช้จ่ายในอนาคตให้ก่อน</span><span class="en">Future costs, forecast upfront</span></h3><p><span class="th">ทีมงานช่วยประเมินค่าเซิร์ฟเวอร์และการดูแลระยะยาวก่อนเริ่มงาน</span><span class="en">We estimate hosting and long-term running costs before we start.</span></p></div>
+        </div>
+
+        <div class="audience reveal">
+          <h3><span class="th">เหมาะกับใคร</span><span class="en">Who we build for</span></h3>
+          <div class="aud-row">
+            <div class="aud"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg><span><span class="th">องค์กรหรือบริษัทที่ต้องการระบบ Application ช่วยในการทำงาน</span><span class="en">Companies that need an application to run their operations</span></span></div>
+            <div class="aud"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg><span><span class="th">ผู้ที่ต้องการสร้าง Application สำหรับใช้งานเอง</span><span class="en">Founders who want an app of their own</span></span></div>
+            <div class="aud"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 6 6 0 0111.3 2A3.5 3.5 0 0118 18z"/></svg><span><span class="th">ผู้ที่ต้องการเป็นเจ้าของ Platform</span><span class="en">Businesses that want to own a platform</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="th">ขั้นตอนการทำงาน</span><span class="en">How we work</span></span>
+          <h2><span class="th">จากไอเดีย สู่ระบบที่ใช้งานจริง</span><span class="en">From idea to production</span></h2>
+        </div>
+        <ol class="timeline" id="timeline">
+          <li class="reveal"><span class="t-dot">1</span><div><h3><span class="th">สอบถามและเก็บ Requirement</span><span class="en">Discovery &amp; requirements</span></h3><p><span class="th">ทำความเข้าใจธุรกิจ ปัญหา และเป้าหมาย</span><span class="en">Understand your business, pain points and goals.</span></p></div></li>
+          <li class="reveal"><span class="t-dot">2</span><div><h3><span class="th">วิเคราะห์และเสนอแนวทาง</span><span class="en">Analysis &amp; proposal</span></h3><p><span class="th">ออกแบบขอบเขต ระยะเวลา และงบประมาณ</span><span class="en">Scope, timeline and budget you can plan around.</span></p></div></li>
+          <li class="reveal"><span class="t-dot">3</span><div><h3><span class="th">ออกแบบ UX/UI + สถาปัตยกรรม</span><span class="en">UX/UI &amp; architecture</span></h3><p><span class="th">หน้าจอที่ใช้ง่าย บนโครงสร้างที่ขยายต่อได้</span><span class="en">Easy screens on a structure that scales.</span></p></div></li>
+          <li class="reveal"><span class="t-dot">4</span><div><h3><span class="th">พัฒนาและสาธิตเป็นระยะ</span><span class="en">Build &amp; regular demos</span></h3><p><span class="th">เห็นความคืบหน้าจริง ปรับได้ตลอดทาง</span><span class="en">See real progress and steer as we go.</span></p></div></li>
+          <li class="reveal"><span class="t-dot">5</span><div><h3><span class="th">ทดสอบและเตรียมใช้งานจริง</span><span class="en">Testing &amp; go-live prep</span></h3><p><span class="th">ทดสอบครบ ย้ายข้อมูล และอบรมทีมงาน</span><span class="en">Full testing, data migration and team training.</span></p></div></li>
+          <li class="reveal"><span class="t-dot">6</span><div><h3><span class="th">ส่งมอบ + ดูแลหลังใช้งาน</span><span class="en">Handover &amp; support</span></h3><p><span class="th">ส่งมอบพร้อมเอกสาร และดูแลต่อเนื่อง</span><span class="en">Documented handover and ongoing care.</span></p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CTA + CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-glow"></div>
+          <div class="cta-copy">
+            <span class="eyebrow"><span class="th">ติดต่อเรา</span><span class="en">Contact</span></span>
+            <h2><span class="th">มีไอเดียแล้ว?<br /><span class="grad">มาคุยกันเลย</span></span><span class="en">Got an idea?<br /><span class="grad">Let's talk.</span></span></h2>
+            <p><span class="th">ปรึกษาฟรี ไม่มีค่าใช้จ่าย เล่าปัญหาหรือระบบที่อยากได้ เราจะเสนอแนวทางและประเมินราคาให้</span><span class="en">Free consultation. Tell us the problem or the system you have in mind and we'll come back with an approach and a quote.</span></p>
+
+            <div class="contact-list">
+              <a class="c-item" href="tel:0656494563"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><small><span class="th">โทร</span><span class="en">Phone</span></small><b>065-649-4563</b></div></a>
+              <a class="c-item" href="tel:0949526141"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><small><span class="th">โทร</span><span class="en">Phone</span></small><b>094-952-6141</b></div></a>
+              <a class="c-item" href="mailto:nextspace.company01@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>Email</small><b>nextspace.company01@gmail.com</b></div></a>
+              <a class="c-item" href="https://line.me/R/ti/p/@nextspace" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6 3.7-2.5C18.4 18.6 22 15.2 22 11c0-4.4-4.5-8-10-8z"/></svg><div><small>LINE ID</small><b>@nextspace</b></div></a>
+              <div class="c-item"><svg viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small><span class="th">ที่อยู่</span><span class="en">Address</span></small><b><span class="th">170 ต.แคราย อ.กระทุ่มแบน จ.สมุทรสาคร 74110</span><span class="en">170 Khae Rai, Krathum Baen, Samut Sakhon 74110</span></b></div></div>
+            </div>
+          </div>
+          <div class="cta-side">
+            <div class="qr-card">
+              <img src="assets/lineqr.jpg" alt="LINE QR @nextspace" />
+              <span><span class="th">สแกนเพื่อแอด LINE</span><span class="en">Scan to add us on LINE</span></span>
+            </div>
+            <a class="map-link" href="https://share.google/mYZvGngPNsAcTC3DE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="th">เปิดใน Google Maps</span><span class="en">Open in Google Maps</span></a>
+            <div class="map">
+              <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=170%20%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%20%E0%B9%81%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%A2%20%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%81%E0%B8%9A%E0%B8%99%20%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B8%AA%E0%B8%B2%E0%B8%84%E0%B8%A3%2074110&output=embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="./assets/Nextpace logo.png" alt="Next Space" />
-        </div>
-        <div class="muted">© <span id="year"></span> Next Space Innovation. All rights reserved.</div>
-      </div>
-      <div class="footer-links">
-        <a href="#services">บริการ</a>
-        <a href="#products">ตัวอย่างระบบ</a>
-        <a href="#process">ขั้นตอนทำงาน</a>
-        <a href="#top">กลับขึ้นบน</a>
-      </div>
+      <a href="#top" class="brand"><img src="assets/logo-mark.png" alt="" class="brand-mark" /><span class="brand-text"><b>NextSpace</b><small>Innovation</small></span></a>
+      <nav>
+        <a href="#services"><span class="th">บริการ</span><span class="en">Services</span></a>
+        <a href="#work"><span class="th">ผลงาน</span><span class="en">Work</span></a>
+        <a href="#process"><span class="th">ขั้นตอน</span><span class="en">Process</span></a>
+        <a href="#contact"><span class="th">ติดต่อ</span><span class="en">Contact</span></a>
+      </nav>
+      <small>© <span id="year"></span> Next Space Innovation. All rights reserved.</small>
     </div>
   </footer>
 
-  <script src="./script.js"></script>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <!-- Work modal -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="modal-media"><img id="modalImg" alt="" /></div>
+      <div class="modal-body">
+        <span class="eyebrow" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul class="feat" id="modalFeat"></ul>
+        <a href="#contact" class="btn btn-glow" data-close><span class="th">อยากได้ระบบแบบนี้</span><span class="en">I want a system like this</span></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

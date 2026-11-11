@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR-Space — Next Space</title>
+  <meta name="description" content="HR-Space ระบบ HR + GPS Check-in + เอกสารพนักงานบน Cloud พร้อมโมดูลเสริม Shift, Payroll, KPI แบบขั้นบันไดตามจำนวนพนักงาน" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- ✅ Sticky + Calculator helper (เฉพาะหน้านี้) -->
+  <style>
+    /* ทำให้กล่องผลรวมด้านขวา sticky เฉพาะ desktop */
+    .calc-sticky{
+      position: sticky;
+      top: 110px; /* เผื่อ nav สูง */
+      align-self: start;
+    }
+    @media (max-width: 980px){
+      .calc-sticky{
+        position: static;
+        top: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html#top" aria-label="Next Space">
+        <img src="./assets/Nextpace logo.png" alt="Next Space Innovation logo" class="brand-logo" />
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="เปิด/ปิดเมนู">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="./index.html#services">บริการ</a>
+        <a href="./index.html#products">ตัวอย่างระบบ</a>
+        <a href="./index.html#process">ขั้นตอนทำงาน</a>
+
+        <!-- Product dropdown -->
+        <div class="nav-dropdown open" id="productDropdown">
+          <button
+            class="nav-dropbtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="true"
+            aria-controls="productMenu"
+          >
+            Product <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="nav-menu" id="productMenu" role="menu" aria-label="Product menu">
+            <a role="menuitem" class="active" href="./hr-space.html">HR-Space</a>
+            <a role="menuitem" href="./space-for-factory.html">Space for Factory</a>
+          </div>
+        </div>
+
+        <a href="./index.html#contact" class="btn btn-small">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hr-hero" aria-label="HR-Space Hero">
+    <div class="container hero-content reveal">
+      <div class="hero-kicker">
+        <span class="pill">HR + Document Cloud</span>
+        <span class="pill pill--soft">GPS Check-in</span>
+        <span class="pill pill--soft">Scalable Pricing</span>
+      </div>
+
+      <h1>HR-Space</h1>
+      <p class="hero-sub">
+        ระบบ HR สำหรับองค์กรยุคใหม่: เก็บเอกสารพนักงานบน Cloud 100%, เซ็นเอกสารออนไลน์,
+        ยื่นลา/อนุมัติ และมี GPS Check-in/Check-out ในแพ็กเกจเริ่มต้น พร้อมโมดูลเสริม Shift, Payroll, KPI
+        แบบขั้นบันไดตามจำนวนพนักงาน
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#calculator">ลองคำนวณราคา</a>
+        <a class="btn btn-ghost" href="./index.html#contact">นัดพรีเซนต์ / ขอเดโม</a>
+      </div>
+
+      <div class="hr-badges">
+        <span class="hr-badge">เริ่มต้น 479 บาท/เดือน</span>
+        <span class="hr-badge">ยิ่งคนมาก ยิ่งคุ้ม</span>
+        <span class="hr-badge">เลือกซื้อโมดูลเพิ่มได้</span>
+      </div>
+
+      <div class="hero-stats" style="margin-top:16px;">
+        <div class="stat">
+          <div class="stat-num">Cloud</div>
+          <div class="stat-label">ลดเอกสารกระดาษ</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">GPS</div>
+          <div class="stat-label">เช็คอินตามพิกัด</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Add-on</div>
+          <div class="stat-label">ขยายฟังก์ชันได้</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>ฟีเจอร์หลักของ HR-Space</h2>
+        <p class="lead">ออกแบบให้ใช้งานจริงในองค์กร — ลดงานเอกสาร เพิ่มความเร็ว และตรวจสอบได้</p>
+      </div>
+
+      <div class="hr-split">
+        <article class="hr-panel reveal">
+          <h3>Core HR + Document Cloud</h3>
+          <p>จัดเก็บเอกสารพนักงานแบบเป็นระบบ แยกพนักงานประจำ/ชั่วคราว และกำหนดสิทธิ์การเข้าถึงเฉพาะ User</p>
+          <ul class="hr-checks">
+            <li>ใบสมัคร / สัญญาจ้าง / ประวัติพนักงาน</li>
+            <li>ใบลา / ใบลาออก / เอกสารประกอบ</li>
+            <li>e-Signature เซ็นเอกสารออนไลน์</li>
+            <li>ยื่นคำขอ และอนุมัติในระบบ</li>
+          </ul>
+        </article>
+
+        <article class="hr-panel reveal">
+          <h3>GPS Check-in/Check-out (อยู่ในแพ็กเกจเริ่มต้น)</h3>
+          <p>เหมาะกับหน้างาน/หลายสาขา/พนักงานภาคสนาม ช่วยลดปัญหาการลงเวลาผิดพลาด</p>
+          <ul class="hr-checks">
+            <li>เช็คอินด้วยพิกัด GPS</li>
+            <li>ดูรายการเข้า-ออกงานย้อนหลัง</li>
+            <li>รองรับนโยบายองค์กร (กำหนดเงื่อนไขได้ตามจริง)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="hr-mini">
+        <div class="mini reveal">
+          <p class="t">Shift Pro</p>
+          <p class="d">ระบบกะทุกประเภท (รวมข้ามคืน/ยืดหยุ่น) + ขอ OT + จัดเวลาทำงานรายบุคคล</p>
+        </div>
+        <div class="mini reveal">
+          <p class="t">Payroll</p>
+          <p class="d">คำนวณค่าแรง + สลิปเงินเดือน และขยายเป็นประกันสังคม/กองทุน/Export ภาษี</p>
+        </div>
+        <div class="mini reveal">
+          <p class="t">KPI</p>
+          <p class="d">ประเมิน KPI รายบุคคล + Dashboard สำหรับผู้บริหาร</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ CALCULATOR (PLAYGROUND) -->
+  <section class="section section-alt" id="calculator">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>ลองคำนวณราคา (Playground)</h2>
+        <p class="lead">กรอกจำนวนพนักงาน เลือกโมดูล แล้วระบบจะเลือก “ขั้นบันไดที่คุ้มที่สุด” ให้อัตโนมัติ</p>
+      </div>
+
+      <div class="calc-wrap reveal">
+        <div class="calc-head">
+          <div>
+            <h3>HR-Space Pricing Calculator</h3>
+            <p>รายปีจะแสดงส่วนลด (%) และจำนวนเงินที่ประหยัดเมื่อเทียบกับจ่ายรายเดือน 12 เดือน</p>
+          </div>
+
+          <div class="toggle" title="สลับการเน้นผลลัพธ์">
+            <div class="lbl">เน้น: รายเดือน</div>
+            <div class="switch" id="billSwitch" role="switch" aria-checked="false" tabindex="0"></div>
+            <div class="lbl">รายปี</div>
+          </div>
+        </div>
+
+        <div class="calc-body">
+          <div class="calc-grid">
+            <!-- LEFT: INPUTS -->
+            <div class="calc-card">
+              <h4>ข้อมูลและโมดูลที่ต้องการ</h4>
+
+              <div class="calc-row">
+                <div class="calc-field">
+                  <label for="empCount">จำนวนพนักงาน</label>
+                  <input class="calc-input" id="empCount" type="number" min="1" step="1" value="20" />
+                </div>
+
+                <div class="calc-field">
+                  <label>แพ็กเกจหลัก</label>
+                  <span class="badge primary">BASIC HR + GPS (บังคับ)</span>
+                </div>
+              </div>
+
+              <div class="calc-options">
+                <label class="opt">
+                  <input type="checkbox" id="optShift" />
+                  <div>
+                    <p class="t">SHIFT PRO</p>
+                    <p class="d">ระบบกะทุกประเภท + ขอ OT + จัดเวลาทำงานรายบุคคล</p>
+                  </div>
+                </label>
+
+                <label class="opt">
+                  <input type="checkbox" id="optPayLite" />
+                  <div>
+                    <p class="t">PAYROLL LITE</p>
+                    <p class="d">คำนวณค่าแรง + OT + สลิปเงินเดือน</p>
+                  </div>
+                </label>
+
+                <label class="opt">
+                  <input type="checkbox" id="optPayFull" />
+                  <div>
+                    <p class="t">PAYROLL FULL</p>
+                    <p class="d">ประกันสังคม + เงินสมทบ + กองทุน + Export ภาษี</p>
+                  </div>
+                </label>
+
+                <label class="opt">
+                  <input type="checkbox" id="optKpi" />
+                  <div>
+                    <p class="t">KPI MODULE</p>
+                    <p class="d">ประเมิน KPI รายบุคคล + Dashboard</p>
+                  </div>
+                </label>
+              </div>
+
+              <p class="hr-note" style="margin-top:12px;">
+                * ระบบจะเลือกขั้น 20/50/100/150 ให้ “คุ้มที่สุด” ตามจำนวนพนักงานของคุณอัตโนมัติ
+              </p>
+            </div>
+
+            <!-- RIGHT: RESULTS (✅ STICKY) -->
+            <div class="calc-card calc-sticky" id="resultCard">
+              <div class="result-top">
+                <div>
+                  <span class="badge" id="bestHint">เลือกขั้นที่คุ้มที่สุดให้อัตโนมัติ</span>
+                </div>
+                <span class="badge primary" id="selSummary">พนักงาน: 20 คน</span>
+              </div>
+
+              <div class="totals">
+                <div class="total-box" id="monthlyBox">
+                  <div class="k">รวมทั้งหมด / เดือน</div>
+                  <div class="v" id="totalMonthly">-</div>
+                  <div class="s">รวมทุกโมดูลที่เลือก</div>
+                </div>
+
+                <div class="total-box" id="annualBox">
+                  <div class="k">รวมทั้งหมด / ปี</div>
+                  <div class="v" id="totalAnnual">-</div>
+                  <div class="s" id="annualSaveText">-</div>
+                </div>
+              </div>
+
+              <div class="breakdown" id="breakdown"></div>
+
+              <div class="hero-actions" style="margin-top:14px;">
+                <a class="btn w-100" href="./index.html#contact">ขอเดโม / ขอใบเสนอราคา</a>
+                <a class="btn btn-ghost w-100" href="#pricing">ดูตารางราคาเต็ม</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Pricing แบบขั้นบันได (ยิ่งคนมาก ยิ่งคุ้ม)</h2>
+        <p class="lead">เริ่มต้นด้วย Basic HR + GPS แล้วค่อยเพิ่มโมดูลที่จำเป็นตามการใช้งานจริง</p>
+      </div>
+
+      <!-- BASIC -->
+      <div class="reveal" style="margin-bottom:18px;">
+        <h3 style="margin:0 0 10px;">🟢 BASIC HR + GPS</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="pricing-table" aria-label="BASIC HR + GPS pricing">
+              <thead>
+                <tr>
+                  <th>จำนวนพนักงาน</th>
+                  <th>รายเดือน</th>
+                  <th>รายปี</th>
+                  <th>เกินต่อหัว/เดือน</th>
+                  <th>เฉลี่ยต่อหัว/เดือน</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-strong">
+                  <td><strong>20 คน</strong></td>
+                  <td class="price">479 บาท</td>
+                  <td class="price">4,590 บาท</td>
+                  <td class="price">25 บาท</td>
+                  <td>~23.9 บาท</td>
+                </tr>
+                <tr>
+                  <td><strong>50 คน</strong></td>
+                  <td class="price">990 บาท</td>
+                  <td class="price">9,900 บาท</td>
+                  <td class="price">22 บาท</td>
+                  <td>~19.8 บาท</td>
+                </tr>
+                <tr class="row-strong">
+                  <td><strong>100 คน</strong></td>
+                  <td class="price">1,790 บาท</td>
+                  <td class="price">17,900 บาท</td>
+                  <td class="price">19 บาท</td>
+                  <td>~17.9 บาท</td>
+                </tr>
+                <tr>
+                  <td><strong>150 คน</strong></td>
+                  <td class="price">2,390 บาท</td>
+                  <td class="price">23,900 บาท</td>
+                  <td class="price">17 บาท</td>
+                  <td>~15.9 บาท</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="hr-note">
+          <strong>รวมฟังก์ชัน:</strong> เอกสารพนักงาน Cloud, e-Signature, ยื่นลา/อนุมัติ, จัดการวันลา, และ GPS Check-in/Check-out
+        </p>
+      </div>
+
+      <!-- ADD-ON TABLES -->
+      <div class="reveal" style="margin-top:26px;">
+        <h3 style="margin:0 0 10px;">Add-ons (เลือกซื้อเพิ่มเติมตามการใช้งาน)</h3>
+
+        <!-- SHIFT PRO -->
+        <div style="margin-top:14px;">
+          <h3 style="margin:0 0 10px;">🟡 SHIFT PRO</h3>
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table class="pricing-table" aria-label="SHIFT PRO pricing">
+                <thead>
+                  <tr>
+                    <th>จำนวนพนักงาน</th>
+                    <th>รายเดือน</th>
+                    <th>รายปี</th>
+                    <th>เกินต่อหัว/เดือน</th>
+                    <th class="hint">หมายเหตุ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-strong">
+                    <td><strong>20 คน</strong></td>
+                    <td class="price">249 บาท</td>
+                    <td class="price">2,490 บาท</td>
+                    <td class="price">20 บาท</td>
+                    <td class="hint">ระบบกะ + OT + จัดตารางงาน</td>
+                  </tr>
+                  <tr>
+                    <td><strong>50 คน</strong></td>
+                    <td class="price">590 บาท</td>
+                    <td class="price">5,900 บาท</td>
+                    <td class="price">18 บาท</td>
+                    <td class="hint">ข้ามคืน / ยืดหยุ่น</td>
+                  </tr>
+                  <tr class="row-strong">
+                    <td><strong>100 คน</strong></td>
+                    <td class="price">990 บาท</td>
+                    <td class="price">9,900 บาท</td>
+                    <td class="price">15 บาท</td>
+                    <td class="hint">เหมาะกับหลายแผนก/หลายสาขา</td>
+                  </tr>
+                  <tr>
+                    <td><strong>150 คน</strong></td>
+                    <td class="price">1,390 บาท</td>
+                    <td class="price">13,900 บาท</td>
+                    <td class="price">13 บาท</td>
+                    <td class="hint">ราคา/หัวคุ้มมาก</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYROLL LITE -->
+        <div style="margin-top:18px;">
+          <h3 style="margin:0 0 10px;">🔵 PAYROLL LITE</h3>
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table class="pricing-table" aria-label="PAYROLL LITE pricing">
+                <thead>
+                  <tr>
+                    <th>จำนวนพนักงาน</th>
+                    <th>รายเดือน</th>
+                    <th>รายปี</th>
+                    <th>เกินต่อหัว/เดือน</th>
+                    <th class="hint">หมายเหตุ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-strong">
+                    <td><strong>20 คน</strong></td>
+                    <td class="price">379 บาท</td>
+                    <td class="price">3,790 บาท</td>
+                    <td class="price">25 บาท</td>
+                    <td class="hint">คำนวณค่าแรง + OT + สลิป</td>
+                  </tr>
+                  <tr>
+                    <td><strong>50 คน</strong></td>
+                    <td class="price">890 บาท</td>
+                    <td class="price">8,900 บาท</td>
+                    <td class="price">22 บาท</td>
+                    <td class="hint">เหมาะกับ SME ทั่วไป</td>
+                  </tr>
+                  <tr class="row-strong">
+                    <td><strong>100 คน</strong></td>
+                    <td class="price">1,590 บาท</td>
+                    <td class="price">15,900 บาท</td>
+                    <td class="price">19 บาท</td>
+                    <td class="hint">รองรับงานเงินเดือนหนักขึ้น</td>
+                  </tr>
+                  <tr>
+                    <td><strong>150 คน</strong></td>
+                    <td class="price">2,090 บาท</td>
+                    <td class="price">20,900 บาท</td>
+                    <td class="price">17 บาท</td>
+                    <td class="hint">คุ้มสำหรับองค์กร</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYROLL FULL -->
+        <div style="margin-top:18px;">
+          <h3 style="margin:0 0 10px;">🔴 PAYROLL FULL</h3>
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table class="pricing-table" aria-label="PAYROLL FULL pricing">
+                <thead>
+                  <tr>
+                    <th>จำนวนพนักงาน</th>
+                    <th>รายเดือน</th>
+                    <th>รายปี</th>
+                    <th>เกินต่อหัว/เดือน</th>
+                    <th class="hint">หมายเหตุ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-strong">
+                    <td><strong>20 คน</strong></td>
+                    <td class="price">479 บาท</td>
+                    <td class="price">4,790 บาท</td>
+                    <td class="price">30 บาท</td>
+                    <td class="hint">ประกันสังคม + เงินสมทบ + กองทุน + Export</td>
+                  </tr>
+                  <tr>
+                    <td><strong>50 คน</strong></td>
+                    <td class="price">1,090 บาท</td>
+                    <td class="price">10,900 บาท</td>
+                    <td class="price">26 บาท</td>
+                    <td class="hint">รองรับเอกสารบัญชีมากขึ้น</td>
+                  </tr>
+                  <tr class="row-strong">
+                    <td><strong>100 คน</strong></td>
+                    <td class="price">1,890 บาท</td>
+                    <td class="price">18,900 บาท</td>
+                    <td class="price">22 บาท</td>
+                    <td class="hint">เหมาะกับองค์กรที่มีสวัสดิการ</td>
+                  </tr>
+                  <tr>
+                    <td><strong>150 คน</strong></td>
+                    <td class="price">2,490 บาท</td>
+                    <td class="price">24,900 บาท</td>
+                    <td class="price">20 บาท</td>
+                    <td class="hint">คุ้มที่สุดต่อหัว</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI -->
+        <div style="margin-top:18px;">
+          <h3 style="margin:0 0 10px;">📊 KPI MODULE</h3>
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table class="pricing-table" aria-label="KPI MODULE pricing">
+                <thead>
+                  <tr>
+                    <th>จำนวนพนักงาน</th>
+                    <th>รายเดือน</th>
+                    <th>รายปี</th>
+                    <th>เกินต่อหัว/เดือน</th>
+                    <th class="hint">หมายเหตุ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-strong">
+                    <td><strong>20 คน</strong></td>
+                    <td class="price">199 บาท</td>
+                    <td class="price">1,990 บาท</td>
+                    <td class="price">15 บาท</td>
+                    <td class="hint">ประเมินรายบุคคล + Dashboard</td>
+                  </tr>
+                  <tr>
+                    <td><strong>50 คน</strong></td>
+                    <td class="price">490 บาท</td>
+                    <td class="price">4,900 บาท</td>
+                    <td class="price">13 บาท</td>
+                    <td class="hint">เหมาะกับองค์กรโต</td>
+                  </tr>
+                  <tr class="row-strong">
+                    <td><strong>100 คน</strong></td>
+                    <td class="price">790 บาท</td>
+                    <td class="price">7,900 บาท</td>
+                    <td class="price">11 บาท</td>
+                    <td class="hint">คุ้มต่อหัว</td>
+                  </tr>
+                  <tr>
+                    <td><strong>150 คน</strong></td>
+                    <td class="price">1,090 บาท</td>
+                    <td class="price">10,900 บาท</td>
+                    <td class="price">10 บาท</td>
+                    <td class="hint">เหมาะกับองค์กรใหญ่</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="hr-note" style="margin-top:14px;">
+          * ราคานี้เป็นโครงเพื่อใช้ทำหน้า Pricing และเสนอขาย (คุณสามารถปรับ “เกินต่อหัว” ให้เหมาะกับต้นทุน Cloud/Support ได้ภายหลัง)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR BUNDLES -->
+  <section class="section" id="bundles">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>แพ็กยอดนิยม</h2>
+        <p class="lead">ตัวอย่างชุดที่ลูกค้ามักเลือก เพื่อให้เห็นภาพงบประมาณโดยรวม</p>
+      </div>
+
+      <div class="bundle-grid">
+        <div class="bundle reveal">
+          <h3>SME เริ่มต้น (50 คน)</h3>
+          <p>Basic HR+GPS + Shift Pro</p>
+          <div class="sum">
+            <div class="n">รวม / เดือน</div>
+            <div class="v">1,580 บาท</div>
+          </div>
+          <p class="hint" style="margin:8px 0 0;">(990 + 590)</p>
+        </div>
+
+        <div class="bundle reveal">
+          <h3>งานเงินเดือนจริงจัง (100 คน)</h3>
+          <p>Basic HR+GPS + Payroll Lite</p>
+          <div class="sum">
+            <div class="n">รวม / เดือน</div>
+            <div class="v">3,380 บาท</div>
+          </div>
+          <p class="hint" style="margin:8px 0 0;">(1,790 + 1,590)</p>
+        </div>
+
+        <div class="bundle reveal">
+          <h3>Full System (100 คน)</h3>
+          <p>Basic + Shift + Payroll Lite + Payroll Full + KPI</p>
+          <div class="sum">
+            <div class="n">รวม / เดือน</div>
+            <div class="v">7,050 บาท</div>
+          </div>
+          <p class="hint" style="margin:8px 0 0;">(1,790 + 990 + 1,590 + 1,890 + 790)</p>
+        </div>
+      </div>
+
+      <div class="hero-actions reveal" style="margin-top:18px;">
+        <a class="btn" href="./index.html#contact">ขอเดโม / ขอใบเสนอราคา</a>
+        <a class="btn btn-ghost" href="./index.html#products">ดูตัวอย่างระบบอื่น</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>คำถามที่พบบ่อย</h2>
+        <p class="lead">ช่วยให้ลูกค้าตัดสินใจได้เร็วขึ้น</p>
+      </div>
+
+      <div class="faq">
+        <details class="reveal">
+          <summary>แพ็กเกจ Basic มี GPS จริงไหม?</summary>
+          <p>มีครับ — Basic HR + GPS รวม GPS Check-in/Check-out อยู่แล้ว เหมาะสำหรับหน้างาน/หลายสาขา</p>
+        </details>
+
+        <details class="reveal">
+          <summary>ถ้าเกินจำนวนพนักงาน ต้องทำอย่างไร?</summary>
+          <p>คิดเพิ่มตาม “เกินต่อหัว/เดือน” ในขั้นบันไดของแพ็กนั้น ๆ เพื่อให้ยิ่งโตยิ่งคุ้มต่อหัว</p>
+        </details>
+
+        <details class="reveal">
+          <summary>สามารถเริ่มจาก Basic แล้วค่อยเพิ่มโมดูลได้ไหม?</summary>
+          <p>ได้เลยครับ — โครงราคาออกแบบมาเพื่อเริ่มง่ายและขยายตามการใช้งานจริง (Shift/Payroll/KPI เป็น Add-on)</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="./assets/Nextpace logo.png" alt="Next Space" />
+        </div>
+        <div class="muted">© <span id="year"></span> Next Space Innovation. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html#services">บริการ</a>
+        <a href="./index.html#products">ตัวอย่างระบบ</a>
+        <a href="./index.html#process">ขั้นตอนทำงาน</a>
+        <a href="./hr-space.html">HR-Space</a>
+        <a href="./index.html#top">กลับขึ้นบน</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+
+  <!-- ✅ Calculator Logic + Dropdown -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ✅ Dropdown toggle (เหมือนหน้า index)
+    (function () {
+      const wrap = document.getElementById("productDropdown");
+      if (!wrap) return;
+
+      const btn = wrap.querySelector(".nav-dropbtn");
+      const closeMenu = () => {
+        btn?.setAttribute("aria-expanded", "false");
+        wrap.classList.remove("open");
+      };
+      const openMenu = () => {
+        btn?.setAttribute("aria-expanded", "true");
+        wrap.classList.add("open");
+      };
+
+      btn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        const isOpen = wrap.classList.contains("open");
+        if (isOpen) closeMenu();
+        else openMenu();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!wrap.contains(e.target)) closeMenu();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenu();
+      });
+    })();
+
+    // ✅ เครื่องมือ format เงิน
+    const money = (n) => {
+      const x = Math.round(n);
+      return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " บาท";
+    };
+
+    // ✅ ตารางราคา (monthly m, annual y, overage per head per month over)
+    const PRICING = {
+      basic: {
+        name: "BASIC HR + GPS",
+        tiers: {
+          20:  { m: 479,  y: 4590,  over: 25 },
+          50:  { m: 990,  y: 9900,  over: 22 },
+          100: { m: 1790, y: 17900, over: 19 },
+          150: { m: 2390, y: 23900, over: 17 },
+        }
+      },
+      shift: {
+        name: "SHIFT PRO",
+        tiers: {
+          20:  { m: 249,  y: 2490,  over: 20 },
+          50:  { m: 590,  y: 5900,  over: 18 },
+          100: { m: 990,  y: 9900,  over: 15 },
+          150: { m: 1390, y: 13900, over: 13 },
+        }
+      },
+      payLite: {
+        name: "PAYROLL LITE",
+        tiers: {
+          20:  { m: 379,  y: 3790,  over: 25 },
+          50:  { m: 890,  y: 8900,  over: 22 },
+          100: { m: 1590, y: 15900, over: 19 },
+          150: { m: 2090, y: 20900, over: 17 },
+        }
+      },
+      payFull: {
+        name: "PAYROLL FULL",
+        tiers: {
+          20:  { m: 479,  y: 4790,  over: 30 },
+          50:  { m: 1090, y: 10900, over: 26 },
+          100: { m: 1890, y: 18900, over: 22 },
+          150: { m: 2490, y: 24900, over: 20 },
+        }
+      },
+      kpi: {
+        name: "KPI MODULE",
+        tiers: {
+          20:  { m: 199,  y: 1990,  over: 15 },
+          50:  { m: 490,  y: 4900,  over: 13 },
+          100: { m: 790,  y: 7900,  over: 11 },
+          150: { m: 1090, y: 10900, over: 10 },
+        }
+      }
+    };
+
+    const TIER_KEYS = [20, 50, 100, 150];
+
+    function bestTierCost(moduleKey, headcount){
+      const mod = PRICING[moduleKey];
+      let best = null;
+
+      for (const t of TIER_KEYS){
+        const tier = mod.tiers[t];
+        const extra = Math.max(0, headcount - t);
+
+        const monthly = tier.m + extra * tier.over;
+        const annual  = tier.y + extra * tier.over * 12;
+
+        if (!best || monthly < best.monthly){
+          best = { tier: t, extra, monthly, annual, over: tier.over };
+        }
+      }
+      return best;
+    }
+
+    function discountInfo(monthly, annual){
+      const fullYear = monthly * 12;
+      const save = Math.max(0, fullYear - annual);
+      const pct = fullYear > 0 ? (save / fullYear) * 100 : 0;
+      return { fullYear, save, pct };
+    }
+
+    // ✅ Elements
+    const empCount = document.getElementById("empCount");
+    const optShift = document.getElementById("optShift");
+    const optPayLite = document.getElementById("optPayLite");
+    const optPayFull = document.getElementById("optPayFull");
+    const optKpi = document.getElementById("optKpi");
+
+    const totalMonthlyEl = document.getElementById("totalMonthly");
+    const totalAnnualEl  = document.getElementById("totalAnnual");
+    const annualSaveText = document.getElementById("annualSaveText");
+    const breakdownEl = document.getElementById("breakdown");
+    const selSummary = document.getElementById("selSummary");
+
+    // ✅ Toggle เน้นรายเดือน/รายปี (UI)
+    const billSwitch = document.getElementById("billSwitch");
+    const monthlyBox = document.getElementById("monthlyBox");
+    const annualBox = document.getElementById("annualBox");
+
+    function setBillingFocus(isAnnual){
+      billSwitch.classList.toggle("on", isAnnual);
+      billSwitch.setAttribute("aria-checked", String(isAnnual));
+      monthlyBox.style.opacity = isAnnual ? "0.85" : "1";
+      annualBox.style.opacity = isAnnual ? "1" : "0.85";
+    }
+    setBillingFocus(false);
+
+    billSwitch.addEventListener("click", () => {
+      const isAnnual = billSwitch.classList.contains("on");
+      setBillingFocus(!isAnnual);
+    });
+    billSwitch.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const isAnnual = billSwitch.classList.contains("on");
+        setBillingFocus(!isAnnual);
+      }
+    });
+
+    // ✅ กันเลือก PAYROLL LITE กับ PAYROLL FULL พร้อมกัน
+    optPayLite.addEventListener("change", () => {
+      if (optPayLite.checked) optPayFull.checked = false;
+      render();
+    });
+    optPayFull.addEventListener("change", () => {
+      if (optPayFull.checked) optPayLite.checked = false;
+      render();
+    });
+
+    function render(){
+      let n = parseInt(empCount.value || "0", 10);
+      if (!Number.isFinite(n) || n < 1) n = 1;
+      empCount.value = String(n);
+      selSummary.textContent = `พนักงาน: ${n.toLocaleString()} คน`;
+
+      const selected = [
+        { key: "basic", on: true },
+        { key: "shift", on: optShift.checked },
+        { key: "payLite", on: optPayLite.checked },
+        { key: "payFull", on: optPayFull.checked },
+        { key: "kpi", on: optKpi.checked },
+      ].filter(x => x.on);
+
+      let totalMonthly = 0;
+      let totalAnnual = 0;
+
+      breakdownEl.innerHTML = "";
+
+      for (const item of selected){
+        const info = bestTierCost(item.key, n);
+        const modName = PRICING[item.key].name;
+
+        totalMonthly += info.monthly;
+        totalAnnual  += info.annual;
+
+        const di = discountInfo(info.monthly, info.annual);
+
+        const line = document.createElement("div");
+        line.className = "line";
+        line.innerHTML = `
+          <div class="line-top">
+            <div class="name">${modName}</div>
+            <div class="meta">ขั้นที่คุ้มสุด: ${info.tier} คน ${info.extra>0 ? `(+${info.extra} คน)` : ""}</div>
+          </div>
+          <div class="nums">
+            <div class="num">
+              <div class="k">ราคา / เดือน</div>
+              <div class="v">${money(info.monthly)}</div>
+              <div class="hint">${info.extra>0 ? `คิดเพิ่ม ${info.over} บาท/คน/เดือน สำหรับส่วนเกิน` : "อยู่ในโควต้าแพ็กเกจ"}</div>
+            </div>
+            <div class="num">
+              <div class="k">ราคา / ปี</div>
+              <div class="v">${money(info.annual)}</div>
+              <div class="hint">ประหยัด ~${di.pct.toFixed(0)}% (ลด ${money(di.save)}) เมื่อเทียบรายเดือน 12 เดือน</div>
+            </div>
+          </div>
+        `;
+        breakdownEl.appendChild(line);
+      }
+
+      totalMonthlyEl.textContent = money(totalMonthly);
+      totalAnnualEl.textContent  = money(totalAnnual);
+
+      const totalDI = discountInfo(totalMonthly, totalAnnual);
+      annualSaveText.textContent = `ประหยัด ~${totalDI.pct.toFixed(0)}% (ลด ${money(totalDI.save)}) เทียบรายเดือน 12 เดือน`;
+    }
+
+    // ✅ Event bindings
+    [empCount, optShift, optKpi].forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    // ✅ เริ่มต้น
+    render();
+  </script>
+</body>
+</html>

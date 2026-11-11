@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space for Factory — Next Space</title>
+  <meta name="description" content="Space for Factory ระบบบริหารการผลิต วางแผน-สั่งผลิต-ติดตามล็อต/สูตร/FIFO พร้อม Production Log และรายงาน" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- NAV (SAME AS INDEX) -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html#top" aria-label="Next Space">
+        <img src="./assets/Nextpace logo.png" alt="Next Space Innovation logo" class="brand-logo" />
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="เปิด/ปิดเมนู">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="./index.html#services">บริการ</a>
+        <a href="./index.html#products">ตัวอย่างระบบ</a>
+        <a href="./index.html#process">ขั้นตอนทำงาน</a>
+
+        <div class="nav-dropdown" id="productDropdown">
+          <button
+            class="nav-dropbtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="productMenu"
+          >
+            Product <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="nav-menu" id="productMenu" role="menu" aria-label="Product menu">
+            <a role="menuitem" href="./hr-space.html">HR-Space</a>
+            <a role="menuitem" class="active" href="./space-for-factory.html">Space for Factory</a>
+          </div>
+        </div>
+
+        <a href="./index.html#contact" class="btn btn-small">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="factory-hero" aria-label="Space for Factory Hero">
+    <div class="container hero-content reveal">
+      <div class="hero-kicker">
+        <span class="pill">Production Planning</span>
+        <span class="pill pill--soft">FIFO / Lot Trace</span>
+        <span class="pill pill--soft">Production Log</span>
+      </div>
+
+      <h1>Space for Factory</h1>
+      <p class="hero-sub">
+        ระบบบริหารการผลิตครบวงจร: วางแผนการผลิต → สั่งผลิต → เริ่มผลิต → ปิดงานผลิต
+        รองรับการ “คุมล็อต” แบบละเอียด (ระบุว่าผลิตรอบนี้ใช้วัตถุดิบล็อตไหนบ้าง),
+        ใช้ “สูตรการผลิต” เพื่อคำนวณปริมาณวัตถุดิบอัตโนมัติ และบันทึกความเสียหาย/ผลผลิตจริง
+        พร้อม Production Log ว่าใครเป็นคนสั่งผลิต/เบิก/อัปเดตในแต่ละขั้นตอน
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#pricing">ดูราคา</a>
+        <a class="btn btn-ghost" href="#calculator">ลองคำนวณราคา</a>
+      </div>
+
+      <div class="factory-badges">
+        <span class="factory-badge">เริ่มต้น 859 บาท/เดือน</span>
+        <span class="factory-badge">คุมล็อต + FIFO ชัดเจน</span>
+        <span class="factory-badge">มี Log ตรวจสอบย้อนหลัง</span>
+      </div>
+
+      <div class="factory-feats">
+        <div class="factory-feat">
+          <p class="t">Lot & FIFO</p>
+          <p class="d">คุมวัตถุดิบตามล็อต ระบุได้ว่าผลิตรอบนี้ใช้ล็อตไหนบ้าง (ตาม FIFO)</p>
+        </div>
+        <div class="factory-feat">
+          <p class="t">Recipe / Formula</p>
+          <p class="d">กำหนดสูตรการผลิต คำนวณวัตถุดิบตามจำนวนที่ต้องการผลิต</p>
+        </div>
+        <div class="factory-feat">
+          <p class="t">Production Log</p>
+          <p class="d">บันทึกผู้ทำรายการ: ใครสั่งผลิต ใครเบิก ใครอัปเดต ตรวจสอบย้อนหลังได้</p>
+        </div>
+        <div class="factory-feat">
+          <p class="t">Close Job Control</p>
+          <p class="d">งานไม่เสร็จ “ปิดงานไม่ได้” แนบรูป/หลักฐานตอนจบงานได้</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Workflow หลักของระบบ</h2>
+        <p class="lead">ออกแบบตามงานจริงในโรงงาน: สร้างวัตถุดิบ/สูตร → ซื้อ/รับเข้า → สั่งผลิต → เริ่มผลิต → ปิดงานผลิต</p>
+      </div>
+
+      <div class="hr-split">
+        <article class="hr-panel reveal">
+          <h3>1) Master Data</h3>
+          <p>ตั้งค่าข้อมูลพื้นฐานให้พร้อมต่อการคุมต้นทุนและล็อต</p>
+          <ul class="hr-checks">
+            <li>เพิ่มวัตถุดิบ (Material) + หน่วย + รูป</li>
+            <li>เพิ่มสินค้า/ผลิตภัณฑ์ (Product)</li>
+            <li>เพิ่มสูตรการผลิต (Recipe) คุมสัดส่วน</li>
+            <li>กำหนดคลัง/พื้นที่จัดเก็บ (Warehouse)</li>
+          </ul>
+        </article>
+
+        <article class="hr-panel reveal">
+          <h3>2) Purchase → Receive (Lot)</h3>
+          <p>ทุกการรับเข้าเป็นล็อต ตรวจสอบย้อนกลับได้</p>
+          <ul class="hr-checks">
+            <li>สั่งซื้อวัตถุดิบ (PO)</li>
+            <li>รับเข้าเป็นล็อต (Receive as Lot)</li>
+            <li>ต้นทุนล็อตต่างกันได้ (เช่น ขวดคนละเจ้า)</li>
+            <li>FIFO อัตโนมัติ + เลือกล็อตเองได้</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="hr-split" style="margin-top:14px;">
+        <article class="hr-panel reveal">
+          <h3>3) Create Production Order</h3>
+          <p>เลือกสูตร + ระบุจำนวนผลิต ระบบคำนวณวัตถุดิบให้อัตโนมัติ</p>
+          <ul class="hr-checks">
+            <li>ระบุจำนวนที่ต้องการผลิต (เช่น 40 แพ็ค)</li>
+            <li>คำนวณวัตถุดิบ (ขวด/ฝา/ฉลาก ฯลฯ)</li>
+            <li>เลือกล็อตวัตถุดิบที่ใช้จริงได้</li>
+            <li>แสดงรายการเบิกที่ต้องใช้ชัดเจน</li>
+          </ul>
+        </article>
+
+        <article class="hr-panel reveal">
+          <h3>4) Start → Finish → Close</h3>
+          <p>ติดตามสถานะงานผลิตแบบเป็นขั้นตอน + บันทึกผลจริง</p>
+          <ul class="hr-checks">
+            <li>เริ่มผลิต (Start) บันทึกเวลา/ผู้รับผิดชอบ</li>
+            <li>บันทึกความเสียหาย/ของเสีย (Scrap)</li>
+            <li>ผลิตเสร็จ (Finish) ใส่ผลผลิตจริง</li>
+            <li>แนบรูป/เอกสารก่อน “ปิดงาน”</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Pricing Lite (ยิ่งโตยิ่งคุ้ม)</h2>
+        <p class="lead">เริ่มต้นให้แรงไม่เกิน 859/เดือน พร้อมขยายด้วย Add-on เมื่อเกินโควต้า</p>
+      </div>
+
+      <div class="reveal">
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="pricing-table" aria-label="Space for Factory Lite pricing">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>User</th>
+                  <th>Warehouse</th>
+                  <th>รายเดือน</th>
+                  <th>รายปี (ลด 15%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-strong">
+                  <td><strong>5</strong></td>
+                  <td><strong>6</strong></td>
+                  <td><strong>1</strong></td>
+                  <td class="price">859 บาท</td>
+                  <td class="price">8,763 บาท</td>
+                </tr>
+                <tr>
+                  <td><strong>10</strong></td>
+                  <td><strong>10</strong></td>
+                  <td><strong>2</strong></td>
+                  <td class="price">1,290 บาท</td>
+                  <td class="price">13,158 บาท</td>
+                </tr>
+                <tr class="row-strong">
+                  <td><strong>20</strong></td>
+                  <td><strong>15</strong></td>
+                  <td><strong>3</strong></td>
+                  <td class="price">1,990 บาท</td>
+                  <td class="price">20,298 บาท</td>
+                </tr>
+                <tr>
+                  <td><strong>40</strong></td>
+                  <td><strong>20</strong></td>
+                  <td><strong>3</strong></td>
+                  <td class="price">2,990 บาท</td>
+                  <td class="price">30,498 บาท</td>
+                </tr>
+                <tr class="row-strong">
+                  <td><strong>60</strong></td>
+                  <td><strong>25</strong></td>
+                  <td><strong>3</strong></td>
+                  <td class="price">3,990 บาท</td>
+                  <td class="price">40,698 บาท</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="hr-note" style="margin-top:10px;">
+          <strong>Add-on:</strong> เพิ่ม User <strong>89 บาท/คน/เดือน</strong> · เพิ่ม Product Line (ทุกๆ 10 Product) <strong>390 บาท/เดือน</strong> · เพิ่ม Warehouse <strong>490 บาท/เดือน</strong>
+          <br />
+          <span class="muted">* “รายปี” คิดแบบจ่ายล่วงหน้า 12 เดือน ลด 15% (เห็นส่วนลดชัดใน Calculator)</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>ลองคำนวณราคา (Playground)</h2>
+        <p class="lead">ใส่จำนวน Product / User / Warehouse แล้วระบบเลือกแพ็ก + คิด Add-on ให้อัตโนมัติ</p>
+      </div>
+
+      <div class="calc-wrap reveal">
+        <div class="calc-head">
+          <div>
+            <h3>Factory Cost Calculator</h3>
+            <p>Tip: กด <span class="kbd">Tab</span> เพื่อกรอกเร็ว · ระบบจะพยายามเลือกแพ็กที่ “พอดี” ก่อน แล้วค่อยคิดส่วนเกินเป็น Add-on</p>
+          </div>
+          <span class="badge primary">Annual -15%</span>
+        </div>
+
+        <div class="calc-body">
+          <div class="calc-grid">
+            <!-- LEFT -->
+            <div class="calc-card">
+              <h4>ใส่ความต้องการ</h4>
+
+              <div class="calc-row">
+                <div class="calc-field">
+                  <label for="inProducts">จำนวน Product</label>
+                  <input id="inProducts" class="calc-input" type="number" min="1" value="5" />
+                </div>
+                <div class="calc-field">
+                  <label for="inUsers">จำนวน User</label>
+                  <input id="inUsers" class="calc-input" type="number" min="1" value="6" />
+                </div>
+              </div>
+
+              <div class="calc-row" style="margin-top:10px;">
+                <div class="calc-field">
+                  <label for="inWh">จำนวน Warehouse</label>
+                  <input id="inWh" class="calc-input" type="number" min="1" value="1" />
+                </div>
+                <div class="calc-field">
+                  <label>โหมดชำระเงิน</label>
+                  <div class="toggle" style="margin-top:6px;">
+                    <div id="paySwitch" class="switch on" role="switch" aria-checked="true" tabindex="0"></div>
+                    <div class="lbl" id="payLabel">รายปี (ลด 15%)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-options" style="margin-top:12px;">
+                <div class="opt">
+                  <input id="optLog" type="checkbox" checked disabled />
+                  <div>
+                    <p class="t">Production Log</p>
+                    <p class="d">บันทึกว่าใครสั่งผลิต / เบิก / อัปเดต (รวมใน Lite)</p>
+                  </div>
+                </div>
+                <div class="opt">
+                  <input id="optFifo" type="checkbox" checked disabled />
+                  <div>
+                    <p class="t">FIFO & Lot Trace</p>
+                    <p class="d">คุมล็อต/ต้นทุนล็อต และตรวจสอบย้อนกลับ (รวมใน Lite)</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="hr-note" style="margin-top:12px;">
+                Add-on ที่ใช้คิดในระบบนี้:
+                <strong>User 89/คน/เดือน</strong> ·
+                <strong>Product Line 390/เดือน ต่อทุกๆ 10 Product ที่เกิน</strong> ·
+                <strong>Warehouse 490/เดือน</strong>
+              </p>
+            </div>
+
+            <!-- RIGHT (STICKY) -->
+            <div class="calc-card calc-sticky">
+              <div class="result-top">
+                <div>
+                  <span class="badge" id="pkgBadge">Lite Starter</span>
+                </div>
+                <div class="muted" id="pkgMeta">เลือกแพ็กที่พอดีให้อัตโนมัติ</div>
+              </div>
+
+              <div class="totals">
+                <div class="total-box">
+                  <div class="k">รวม / เดือน</div>
+                  <div class="v" id="outMonthly">859 บาท</div>
+                  <div class="s" id="outMonthlyNote">แพ็ก + Add-on (ถ้ามี)</div>
+                </div>
+                <div class="total-box">
+                  <div class="k">รวม / ปี</div>
+                  <div class="v" id="outYearly">8,763 บาท</div>
+                  <div class="s" id="outYearlyNote">ลด 15% = <span id="outSave">1,545</span> บาท</div>
+                </div>
+              </div>
+
+              <div class="breakdown" id="breakdown"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-alt" id="cta">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>ต้องการ Demo หรือให้เราปรับแพ็กให้ตรงโรงงานคุณ?</h2>
+        <p class="lead">แจ้งจำนวนไลน์ผลิต, ประเภทวัตถุดิบ, จำนวนคลัง และรูปแบบรายงานที่ต้องการ เราสรุปแนวทางให้ได้</p>
+      </div>
+      <div class="hero-actions reveal">
+        <a class="btn" href="./index.html#contact">ขอเดโม / ขอใบเสนอราคา</a>
+        <a class="btn btn-ghost" href="./index.html#products">ดู Solution อื่น</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (SAME STYLE) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="./assets/Nextpace logo.png" alt="Next Space" />
+        </div>
+        <div class="muted">© <span id="year"></span> Next Space Innovation. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html#services">บริการ</a>
+        <a href="./index.html#products">ตัวอย่างระบบ</a>
+        <a href="./index.html#process">ขั้นตอนทำงาน</a>
+        <a href="./hr-space.html">HR-Space</a>
+        <a href="./space-for-factory.html">Space for Factory</a>
+        <a href="./index.html#top">กลับขึ้นบน</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // -----------------------------
+    // Pricing logic
+    // -----------------------------
+    const ANNUAL_DISCOUNT = 0.15; // 15%
+    const ADD_USER = 89;         // /user/month
+    const ADD_LINE = 390;        // /month per 10 products over
+    const ADD_WH = 490;          // /warehouse/month
+
+    const tiers = [
+      { name: "Lite Starter", products: 5,  users: 6,  wh: 1, monthly: 859 },
+      { name: "Lite Team",    products: 10, users: 10, wh: 2, monthly: 1290 },
+      { name: "Lite Growth",  products: 20, users: 15, wh: 3, monthly: 1990 },
+      { name: "Lite Pro",     products: 40, users: 20, wh: 3, monthly: 2990 },
+      { name: "Lite Scale",   products: 60, users: 25, wh: 3, monthly: 3990 },
+    ];
+
+    const fmt = (n) => {
+      const x = Math.round(n);
+      return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    };
+
+    const elProducts = document.getElementById("inProducts");
+    const elUsers = document.getElementById("inUsers");
+    const elWh = document.getElementById("inWh");
+
+    const outMonthly = document.getElementById("outMonthly");
+    const outYearly = document.getElementById("outYearly");
+    const outSave = document.getElementById("outSave");
+    const pkgBadge = document.getElementById("pkgBadge");
+    const pkgMeta = document.getElementById("pkgMeta");
+    const breakdown = document.getElementById("breakdown");
+
+    const paySwitch = document.getElementById("paySwitch");
+    const payLabel = document.getElementById("payLabel");
+
+    let annualMode = true;
+
+    function pickTier(p, u, w) {
+      // choose the smallest tier that fits all
+      const found = tiers.find(t => p <= t.products && u <= t.users && w <= t.wh);
+      return found || tiers[tiers.length - 1];
+    }
+
+    function calc(p, u, w) {
+      const tier = pickTier(p, u, w);
+
+      // overages beyond tier
+      const overUsers = Math.max(0, u - tier.users);
+
+      const overProducts = Math.max(0, p - tier.products);
+      // product line add-on: every 10 products over = 1 line
+      const overLines = Math.ceil(overProducts / 10);
+
+      const overWh = Math.max(0, w - tier.wh);
+
+      const addUsersCost = overUsers * ADD_USER;
+      const addLinesCost = overLines * ADD_LINE;
+      const addWhCost = overWh * ADD_WH;
+
+      const monthlyTotal = tier.monthly + addUsersCost + addLinesCost + addWhCost;
+
+      const yearlyNoDisc = monthlyTotal * 12;
+      const yearlyTotal = yearlyNoDisc * (1 - ANNUAL_DISCOUNT);
+      const save = yearlyNoDisc - yearlyTotal;
+
+      return {
+        tier,
+        overUsers, overLines, overWh,
+        addUsersCost, addLinesCost, addWhCost,
+        monthlyTotal,
+        yearlyTotal,
+        yearlyNoDisc,
+        save
+      };
+    }
+
+    function render() {
+      const p = Math.max(1, parseInt(elProducts.value || "1", 10));
+      const u = Math.max(1, parseInt(elUsers.value || "1", 10));
+      const w = Math.max(1, parseInt(elWh.value || "1", 10));
+
+      const r = calc(p, u, w);
+
+      pkgBadge.textContent = r.tier.name;
+      pkgMeta.textContent = `แพ็ก: ${r.tier.products} Product · ${r.tier.users} User · ${r.tier.wh} Warehouse`;
+
+      // totals
+      if (annualMode) {
+        outMonthly.textContent = `${fmt(r.monthlyTotal)} บาท`;
+        outYearly.textContent = `${fmt(r.yearlyTotal)} บาท`;
+        outSave.textContent = `${fmt(r.save)}`;
+        document.getElementById("outYearlyNote").innerHTML =
+          `ลด ${Math.round(ANNUAL_DISCOUNT * 100)}% = <span id="outSave">${fmt(r.save)}</span> บาท`;
+      } else {
+        outMonthly.textContent = `${fmt(r.monthlyTotal)} บาท`;
+        outYearly.textContent = `${fmt(r.yearlyNoDisc)} บาท`;
+        document.getElementById("outYearlyNote").textContent = "โหมดรายเดือน (ไม่หักส่วนลดรายปี)";
+        outSave.textContent = "0";
+      }
+
+      // breakdown
+      const lines = [];
+
+      lines.push(`
+        <div class="line">
+          <div class="line-top">
+            <div class="name">แพ็กหลัก: ${r.tier.name}</div>
+            <div class="meta">${r.tier.products}P · ${r.tier.users}U · ${r.tier.wh}W</div>
+          </div>
+          <div class="nums">
+            <div class="num">
+              <div class="k">ค่าแพ็ก/เดือน</div>
+              <div class="v">${fmt(r.tier.monthly)} บาท</div>
+              <div class="hint">รวมฟีเจอร์ Lot/FIFO/Recipe/Log</div>
+            </div>
+            <div class="num">
+              <div class="k">ค่าแพ็ก/ปี (ไม่ลด)</div>
+              <div class="v">${fmt(r.tier.monthly * 12)} บาท</div>
+              <div class="hint">ก่อนคิดส่วนลดรายปี</div>
+            </div>
+          </div>
+        </div>
+      `);
+
+      if (r.overUsers || r.overLines || r.overWh) {
+        lines.push(`
+          <div class="line">
+            <div class="line-top">
+              <div class="name">Add-on (ส่วนเกิน)</div>
+              <div class="meta">คิดเพิ่มตามการใช้งาน</div>
+            </div>
+            <div class="nums">
+              <div class="num">
+                <div class="k">User เกิน</div>
+                <div class="v">${r.overUsers} คน</div>
+                <div class="hint">${ADD_USER} บาท/คน/เดือน = ${fmt(r.addUsersCost)} บาท/เดือน</div>
+              </div>
+              <div class="num">
+                <div class="k">Product Line เกิน</div>
+                <div class="v">${r.overLines} ไลน์</div>
+                <div class="hint">ทุกๆ 10 Product เกิน = 1 ไลน์ (${ADD_LINE} บาท/เดือน) → ${fmt(r.addLinesCost)} บาท/เดือน</div>
+              </div>
+              <div class="num">
+                <div class="k">Warehouse เกิน</div>
+                <div class="v">${r.overWh} คลัง</div>
+                <div class="hint">${ADD_WH} บาท/คลัง/เดือน = ${fmt(r.addWhCost)} บาท/เดือน</div>
+              </div>
+              <div class="num">
+                <div class="k">รวม Add-on/เดือน</div>
+                <div class="v">${fmt(r.addUsersCost + r.addLinesCost + r.addWhCost)} บาท</div>
+                <div class="hint">รวมกับแพ็กหลักแล้วเป็นยอดสุทธิ</div>
+              </div>
+            </div>
+          </div>
+        `);
+      } else {
+        lines.push(`
+          <div class="line">
+            <div class="line-top">
+              <div class="name">Add-on (ส่วนเกิน)</div>
+              <div class="meta">ไม่มี</div>
+            </div>
+            <div class="nums">
+              <div class="num">
+                <div class="k">สถานะ</div>
+                <div class="v">ไม่เกินโควต้า</div>
+                <div class="hint">แพ็กที่เลือกพอดีกับจำนวนที่กรอก</div>
+              </div>
+              <div class="num">
+                <div class="k">คำแนะนำ</div>
+                <div class="v">คุมต้นทุนง่าย</div>
+                <div class="hint">ถ้าโตขึ้นค่อยเพิ่มแบบ Add-on หรือขยับแพ็ก</div>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      breakdown.innerHTML = lines.join("");
+    }
+
+    function setAnnual(on) {
+      annualMode = on;
+      if (paySwitch) {
+        paySwitch.classList.toggle("on", on);
+        paySwitch.setAttribute("aria-checked", on ? "true" : "false");
+      }
+      if (payLabel) {
+        payLabel.textContent = on ? "รายปี (ลด 15%)" : "รายเดือน (ไม่หักส่วนลดรายปี)";
+      }
+      render();
+    }
+
+    [elProducts, elUsers, elWh].forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    if (paySwitch) {
+      paySwitch.addEventListener("click", () => setAnnual(!annualMode));
+      paySwitch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setAnnual(!annualMode);
+        }
+      });
+    }
+
+    // init
+    setAnnual(true);
+  </script>
+</body>
+</html>
